@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Bebas Neue", cursive;
+  --font-body: "Barlow", sans-serif;
+  
+  --color-brand-primary: #0F1923;
+  --color-brand-secondary: #162030;
+  --color-brand-accent-1: #E8572A;
+  --color-brand-accent-2: #F5C842;
+  --color-brand-white: #FFFFFF;
+  --color-brand-muted: #8DA0B3;
+}
+
+:root {
+  --bg-primary: #0F1923;
+  --bg-secondary: #162030;
+  --color-1: #E8572A;
+  --color-2: #F5C842;
+  --text-main: #FFFFFF;
+  --text-muted: #8DA0B3;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-primary text-brand-white font-body selection:bg-brand-accent-1/30 min-h-screen overflow-x-hidden;
+    cursor: none;
+  }
+
+  /* Grain Overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Specific theme utility classes from the Sleek Interface */
+.primary-btn {
+  @apply bg-brand-accent-1 text-white px-10 py-4.5 font-heading text-xl tracking-[1px] border-none shadow-[0_10px_30px_rgba(232,87,42,0.3)] transition-all duration-300;
+}
+
+.secondary-btn {
+  @apply border border-brand-muted text-white px-10 py-4.5 font-heading text-xl tracking-[1px] transition-all duration-300 hover:border-brand-accent-1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-1);
+  border-radius: 10px;
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1) translate(0,0); }
+  100% { transform: scale(1.12) translate(-2%,-1%); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(232, 87, 42, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(232, 87, 42, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 87, 42, 0); }
+}
+
+.animate-ken-burns {
+  animation: kenburns 5s forwards;
+}
+
+.glow-pulse {
+  animation: pulse-glow 2.5s infinite;
+}
